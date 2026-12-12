@@ -9,7 +9,7 @@
     "build:js": "terser assets/src/js/main.js -c -m -o assets/dist/main.min.js"
   },
   "devDependencies": {
-    "@fontsource/lexend": "^5.2.5",
+    "@fontsource/lexend-deca": "^5.3.1",
     "clean-css-cli": "^5.6.3",
     "terser": "^5.39.0"
   }

@@ -81,12 +81,12 @@ function aberdeen_dequeue_front_blocks() {
 add_action( 'wp_enqueue_scripts', 'aberdeen_dequeue_front_blocks', 100 );
 
 /**
- * Preload self-hosted Lexend font weights used above the fold.
+ * Preload self-hosted Lexend Deca font weights used above the fold.
  */
 function aberdeen_preload_fonts() {
-	$weights = array( '400', '500', '600', '700' );
+	$weights = array( '400', '500', '700' );
 	foreach ( $weights as $weight ) {
-		$font_rel  = '/assets/fonts/lexend-latin-' . $weight . '-normal.woff2';
+		$font_rel  = '/assets/fonts/lexend-deca-latin-' . $weight . '-normal.woff2';
 		$font_path = ABERDEEN_DIR . $font_rel;
 		if ( file_exists( $font_path ) ) {
 			printf(
