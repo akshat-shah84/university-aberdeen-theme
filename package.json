@@ -1,0 +1,16 @@
+{
+  "name": "aberdeen-theme",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Build pipeline for the University of Aberdeen Mumbai WordPress theme.",
+  "scripts": {
+    "build": "npm run build:css && npm run build:js",
+    "build:css": "cleancss -O2 -o assets/dist/main.min.css assets/src/css/main.css",
+    "build:js": "terser assets/src/js/main.js -c -m -o assets/dist/main.min.js"
+  },
+  "devDependencies": {
+    "@fontsource/lexend": "^5.2.5",
+    "clean-css-cli": "^5.6.3",
+    "terser": "^5.39.0"
+  }
+}
