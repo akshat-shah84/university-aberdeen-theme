@@ -19,10 +19,10 @@ get_header();
 				the_post();
 				?>
 				<article id="post-<?php the_ID(); ?>" <?php post_class( 'single-entry' ); ?>>
-					<header class="single-entry__header">
+					<div class="single-entry__header">
 						<h1 class="section__title"><?php the_title(); ?></h1>
 						<div class="rule rule--yellow"></div>
-					</header>
+					</div>
 
 					<div class="single-entry__content">
 						<?php the_content(); ?>

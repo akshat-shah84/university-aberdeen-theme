@@ -30,10 +30,10 @@ if ( empty( $programmes ) && ! $heading ) {
 <section class="section section--navy programmes" id="programmes" aria-labelledby="programmes-heading">
 	<div class="container">
 		<?php if ( $heading ) : ?>
-			<header class="section__header section__header--center">
+			<div class="section__header section__header--center">
 				<h2 id="programmes-heading" class="section__title section__title--yellow"><?php echo esc_html( $heading ); ?></h2>
 				<div class="rule rule--muted rule--center"></div>
-			</header>
+			</div>
 		<?php endif; ?>
 
 		<?php if ( ! empty( $programmes ) ) : ?>

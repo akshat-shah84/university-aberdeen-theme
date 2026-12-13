@@ -31,13 +31,13 @@ if ( empty( $cards ) && ! $heading ) {
 <section class="section section--pale why-choose" id="why-choose" aria-labelledby="why-choose-heading">
 	<div class="container">
 		<?php if ( $heading ) : ?>
-			<header class="section__header section__header--center">
+			<div class="section__header section__header--center">
 				<h2 id="why-choose-heading" class="section__title"><?php echo esc_html( $heading ); ?></h2>
 				<div class="rule rule--olive rule--center"></div>
 				<?php if ( $intro ) : ?>
 					<p class="section__intro"><?php echo esc_html( $intro ); ?></p>
 				<?php endif; ?>
-			</header>
+			</div>
 		<?php endif; ?>
 
 		<?php if ( ! empty( $cards ) ) : ?>

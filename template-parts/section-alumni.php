@@ -24,10 +24,10 @@ if ( ! $heading && ! $image_id && ! $text_1 ) {
 <section class="section section--pale alumni" id="alumni" aria-labelledby="alumni-heading">
 	<div class="container">
 		<?php if ( $heading ) : ?>
-			<header class="section__header">
+			<div class="section__header">
 				<h2 id="alumni-heading" class="section__title"><?php echo esc_html( $heading ); ?></h2>
 				<div class="rule rule--olive"></div>
-			</header>
+		</div>
 		<?php endif; ?>
 
 		<div class="split-layout">

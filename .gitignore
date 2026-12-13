@@ -2,3 +2,6 @@ node_modules/
 .DS_Store
 Thumbs.db
 *.log
+design/task.pdf
+*.sql
+*.zip

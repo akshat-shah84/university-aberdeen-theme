@@ -33,13 +33,13 @@ if ( empty( $cards ) && ! $heading ) {
 <section class="section section--white student-life" id="student-life" aria-labelledby="student-life-heading">
 	<div class="container">
 		<?php if ( $heading ) : ?>
-			<header class="section__header section__header--center">
+			<div class="section__header section__header--center">
 				<h2 id="student-life-heading" class="section__title"><?php echo esc_html( $heading ); ?></h2>
 				<div class="rule rule--yellow rule--center"></div>
 				<?php if ( $intro ) : ?>
 					<p class="section__intro"><?php echo esc_html( $intro ); ?></p>
 				<?php endif; ?>
-			</header>
+			</div>
 		<?php endif; ?>
 
 		<?php if ( ! empty( $cards ) ) : ?>

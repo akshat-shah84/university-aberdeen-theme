@@ -60,10 +60,10 @@ if ( ! $featured_post && empty( $list_posts ) ) {
 <section class="section section--white news" id="news" aria-labelledby="news-heading">
 	<div class="container">
 		<?php if ( $heading ) : ?>
-			<header class="section__header section__header--center">
+			<div class="section__header section__header--center">
 				<h2 id="news-heading" class="section__title"><?php echo esc_html( $heading ); ?></h2>
 				<div class="rule rule--yellow rule--center"></div>
-			</header>
+			</div>
 		<?php endif; ?>
 
 		<div class="news-layout">

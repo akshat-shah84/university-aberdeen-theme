@@ -24,10 +24,10 @@ if ( $video_url && preg_match( '~(?:youtube\.com/(?:watch\?v=|embed/|shorts/)|yo
 <section class="section section--white discover" id="discover" aria-labelledby="discover-heading">
 	<div class="container">
 		<?php if ( $heading ) : ?>
-			<header class="section__header section__header--center">
+			<div class="section__header section__header--center">
 				<h2 id="discover-heading" class="section__title"><?php echo esc_html( $heading ); ?></h2>
-				<div class="rule rule--yellow rule--center"></div>
-			</header>
+				<div class="rule rule--yellow rule--center rule--big"></div>
+			</div>
 		<?php endif; ?>
 
 		<?php if ( $mobile_intro ) : ?>

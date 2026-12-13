@@ -31,7 +31,7 @@ if ( ! $privacy_url ) {
 	aria-labelledby="enquiry-modal-title"
 >
 	<div class="enquiry-dialog__surface">
-		<header class="enquiry-dialog__header">
+		<div class="enquiry-dialog__header">
 			<h2 id="enquiry-modal-title" class="enquiry-dialog__title">
 				<?php esc_html_e( 'Register your interest', 'aberdeen' ); ?>
 			</h2>
@@ -45,7 +45,7 @@ if ( ! $privacy_url ) {
 					<path d="M4 4L16 16M16 4L4 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
 				</svg>
 			</button>
-		</header>
+		</div>
 
 		<div class="enquiry-dialog__body">
 			<form id="enquiry-form" class="enquiry-form" novalidate>
