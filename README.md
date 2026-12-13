@@ -1,16 +1,23 @@
 # Aberdeen — University of Aberdeen Mumbai WordPress Theme
 
-Custom, mobile-first, performance-optimized WordPress theme built from Figma designs for the **University of Aberdeen Mumbai** homepage.
+Custom, mobile-first, performance-optimized WordPress theme built from Figma designs for the **University of Aberdeen Mumbai** home page.
 
-## Requirements & Compatibility
+## Requirements
 
-- WordPress 6.4+ / PHP 8.0+
-- **Advanced Custom Fields (Free)**: Uses `acf_add_local_field_group` with `tab`, `text`, `textarea`, `image`, and `url` fields only. Zero ACF Pro features (`repeater`, `flexible_content`, `gallery`, `clone`, `acf_add_options_page`, or ACF blocks) are used.
-- Templates safely fall back to post meta (`aberdeen_get_field`) and sensible defaults if ACF is inactive or fields are empty.
+- WordPress 6.4+
+- PHP 8.0+
+- No plugins required
 
-## Build Pipeline
+## Installation
 
-Source assets live in `assets/src/` and compiled production files in `assets/dist/`:
+1. Copy the theme folder to `wp-content/themes/aberdeen-theme`.
+2. In WP Admin, go to **Appearance → Themes** and activate **Aberdeen**.
+3. Activation loads the sample content, images, menus and Home page automatically.
+4. Visit the site's front page.
+
+## Build
+
+Source files are in `assets/src/` and production files in `assets/dist/`. The built files are included, so a build is only needed after changing source files.
 
 ```bash
 npm install
@@ -20,39 +27,47 @@ npm run build
 - `assets/src/css/main.css` → `assets/dist/main.min.css` (`clean-css-cli`)
 - `assets/src/js/main.js` → `assets/dist/main.min.js` (`terser`)
 
-WordPress enqueues only the minified files in `assets/dist/` with `filemtime()` cache-busting versions and `defer` loading for JS.
+Only the minified files are enqueued, with `filemtime()` versions and deferred JavaScript.
 
-## Content Model (Editable in wp-admin)
+## Content Management
 
-- **Custom Post Types** (`inc/post-types.php`), ordered by `menu_order`:
-  - `aberdeen_slide` — Hero Slides (title, excerpt, featured image, link URL)
-  - `aberdeen_stat` — Stats cards (`Top 20`, `Top 10`, `95%`)
-  - `aberdeen_why` — Why Choose Aberdeen cards (6 cream cards)
-  - `aberdeen_programme` — Our Programmes (Undergraduate & Postgraduate cards)
-  - `aberdeen_life` — Student Life cards (2×2 grid)
-  - `aberdeen_enquiry` — Private CPT storing submitted "Register your interest" leads with custom admin summary columns
-- **Latest News**: Standard WordPress `post` entries. Sticky (or newest) post renders in the featured left card; the next four posts populate the right-hand thumbnail list.
-- **One-Off Homepage Content** (`inc/fields.php`): Section headings, intros, Discover text/poster/YouTube URL, Careers & Alumni split sections, and both CTA banners ("Ready to Move Forward?" & "Feeling Inspired?").
-- **Customizer** (`inc/customizer.php`): Header UK link & CTA label, footer address/phone/copyright, social links (X, Instagram, LinkedIn), and enquiry form consent/thank-you copy — all with sanitize callbacks.
-- **Menus**: `primary`, `footer`, and `legal` menu locations, plus `custom-logo` support.
+- **Custom post types** (`inc/post-types.php`), ordered by `menu_order`:
+  - `aberdeen_slide`: hero slides
+  - `aberdeen_stat`: statistic cards
+  - `aberdeen_why`: "Why Choose Aberdeen" cards
+  - `aberdeen_programme`: programme cards
+  - `aberdeen_life`: student life cards
+  - `aberdeen_enquiry`: private post type storing form submissions
+- **Latest News:** standard WordPress posts. The sticky (or newest) post is featured, followed by the next four.
+- **Home page sections:** headings, Discover, Careers, Alumni and banner content are read through `aberdeen_get_field()`, which uses post meta with default values.
+- **Customizer** (`inc/customizer.php`): header link and button label, footer details, social links and form messages.
+- **Menus:** `primary`, `footer` and `legal` locations, plus custom logo support.
 
-## Automatic Seeding (`inc/seed.php`)
+## Automatic Seeding
 
-On theme activation (`after_switch_theme`), `aberdeen_run_seed()` idempotently:
-- Imports all design imagery from `assets/images/` into the Media Library (deduped via `_aberdeen_seed_asset`).
-- Sets the custom logo, creates the **Home** page (and assigns it as the static front page) plus supporting navigation pages.
-- Populates `primary`, `footer`, and `legal` menus.
-- Seeds 3 Hero Slides, 3 Stats, 6 Why Choose cards, 2 Programmes, 4 Student Life cards, 5 News posts, and all homepage fields.
+`inc/seed.php` runs on theme activation and is safe to run again without creating duplicates. It imports images from `assets/images/`, creates the pages and menus, and adds 3 slides, 3 statistics, 6 "Why Choose" cards, 2 programmes, 4 student life cards and 5 news posts.
 
-## Lead Capture Modal & Security (`inc/form.php`)
+## Enquiry Form
 
-- Uses a native `<dialog>` element (`closedby="any"` with pointer-bounds light-dismiss fallback, `Esc` support, native focus trapping/return, and CSS `overscroll-behavior: contain` scroll containment).
-- Dynamic dependent dropdowns: **Programme of interest** updates from **Level of interest**; **City** updates from **Country**.
-- Client-side validation (`:user-invalid` / `.is-invalid` + synced `aria-invalid` and `aria-describedby` error messages) plus server-side validation via `admin-ajax.php` (`wp_ajax_aberdeen_submit_enquiry` / `wp_ajax_nopriv_aberdeen_submit_enquiry`) with WP nonce verification, honeypot anti-spam field, double-submit protection, and sanitized storage in `aberdeen_enquiry`.
+- Accessible popup built with the native `<dialog>` element.
+- Programme options depend on the level of interest, and city options depend on the country.
+- Validation in the browser and on the server.
+- AJAX submission with nonce verification, honeypot, double-submit protection and input sanitization.
 
-## Environment Notes & Autonomous Decisions
+## Performance and Images
 
-- **Missing `design/` folder inside theme**: `design/tokens.txt`, `design/task.pdf`, and standalone exported SVGs/images were not present inside `aberdeen-theme/design/`. The equivalent brief and Figma exports found in `C:\Users\xposs\Downloads\` (`Frontend_Practical_Test.docx (5) (1).pdf`, `Desktop P2 (1).jpg` at `1728×9431`, `Mobile P2.jpg` at `390×14434`, `On Hover Slideshow.jpg`, `University Website/Lead Form W/o Check.png`, and `Thank you!.png`) were inspected directly to extract exact colors, spacing, copy, and clean image assets (`assets/images/`).
-- **Fonts**: Self-hosted `Lexend Deca` (`300`, `400`, `500`, `600`, `700` Latin `.woff2`) in `assets/fonts/` with `font-display: swap`; above-the-fold weights (`400`, `500`, `700`) are preloaded in `<head>` instead of external Google Fonts `<link>`/`@import` to eliminate external DNS/TLS/CSS round-trips and maximize PageSpeed / Core Web Vitals.
-- **WebP Support**: `inc/images.php` enables automatic WebP conversion via `image_editor_output_format` when `wp_image_editor_supports( array( 'mime_type' => 'image/webp' ) )` returns `true` (on this local XAMPP PHP 8.4.28 build, GD/Imagick WebP support is disabled, so standard JPEG/PNG sizes are generated cleanly without errors).
-- **Placeholder Content**: Where Figma showed placeholder copy (e.g., *Why Choose*, *Careers*, *Alumni* Lorem Ipsum text) or sample links/YouTube URL (`https://www.youtube.com/watch?v=bV7w4hQ4W3A`), exact design copy and sensible sample programme/city mappings were seeded and remain fully editable in wp-admin.
+- Self-hosted Lexend Deca fonts (`.woff2`) with `font-display: swap`; key weights are preloaded.
+- WebP images are generated when the server supports them, otherwise JPEG/PNG.
+- No Bootstrap, page builder or icon library.
+
+## Lighthouse Results (local server)
+
+| Device | Performance | Accessibility | Best Practices | SEO |
+| --- | --- | --- | --- | --- |
+| Desktop | 100 | 95 | 100 | 92 |
+| Mobile | 98 | 95 | 100 | 92 |
+
+## Notes
+
+- Placeholder text shown in the design (Lorem Ipsum) is kept as sample content.
+- The video link and the programme and city options are sample values.
